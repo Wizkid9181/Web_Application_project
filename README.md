@@ -14,16 +14,16 @@ KrishiSheba helps farmers find out what is wrong with their crops and get expert
 | Server (the backend) | `server/`, `api/` | **JavaScript on Node.js**, no extra packages |
 | Database, login, security rules | `supabase/` | **Supabase** (PostgreSQL + Supabase Auth) |
 | Settings | `.env` | Supabase URL and keys |
-| Hosting | `vercel.json` | **Vercel** runs the client and the server together |
+| Hosting | `vercel.json` | **Vercel Services** runs the frontend and API together |
 
 No Python is used anywhere.
 
 ```
-Browser ──> Vercel ── client/  (HTML, CSS, JavaScript pages)
+Browser ──> Vercel ── /... ─────> frontend service (client/)
               │
-              └──── /api/...  ──> server/ (Node.js) ──┐
-                                                       ├──> Supabase (database + login)
-Browser pages ─────────── data, login ─────────────────┘
+              └──── /api/... ───> api service (api/index.js + server/)
+Browser pages ─────── data, login ────────────────────> Supabase (database + login)
+api service ───────── database, admin actions ────────> Supabase
 ```
 
 - The **pages** read and write data in Supabase directly, as the signed-in user. Supabase's security rules (`supabase/setup.sql`) decide what each user may see and change.
@@ -66,7 +66,7 @@ Browser pages ─────────── data, login ──────�
 .env                    YOUR settings (private, not uploaded to GitHub)
 .env.example            the same settings with empty values (safe to share)
 package.json            "npm start" and "npm test" (no packages to install)
-vercel.json             tells Vercel: website = client/, server = api/ (which runs server/)
+vercel.json             defines Vercel frontend and API services and their public routes
 
 client/                 the website (frontend)
   index.html … admin.html   19 pages

@@ -57,15 +57,16 @@ Press `Ctrl + C` in the terminal to stop it.
 3. **Do not drag in `.env`.** It holds your secret key.
 4. Click **Commit changes**.
 
-## 5. Vercel (runs the client and the server)
+## 5. Vercel (runs the frontend and API as services)
 
 1. Go to **vercel.com** and sign in with GitHub.
 2. Click **Add New → Project**, find `krishisheba`, click **Import**.
 3. Settings:
    - **Framework Preset:** `Other`
    - **Root Directory:** leave as `./`
-   - Leave the build settings empty. `vercel.json` already says the website is in `client/` and the server is in `api/`.
-4. Open **Environment Variables** and add the same three settings as in your `.env`:
+   - Leave the build settings empty. `vercel.json` defines two Vercel services: `frontend` serves `client/`, and `api` runs `api/index.js` with the shared server code.
+   - The rewrites send `/api/...` requests to `api`; all other paths go to `frontend`. Both services are public on the same Vercel domain.
+4. Open **Environment Variables** and add the same three settings as in your `.env` to the Vercel project:
 
    | Name | Value |
    |---|---|
@@ -73,6 +74,7 @@ Press `Ctrl + C` in the terminal to stop it.
    | `SUPABASE_ANON_KEY` | your anon / publishable key |
    | `SUPABASE_SERVICE_ROLE_KEY` | your service_role / secret key |
 
+   The frontend calls the API through the public `/api/...` paths, so no service binding is needed. Supabase and Open-Meteo are external services, not Vercel services.
 5. Click **Deploy**. After a minute you get an address like `https://krishisheba.vercel.app`.
 6. Check `https://YOUR-SITE.vercel.app/api/health`. It should show `"status": "ok"` and `"database": "ok"`.
 
