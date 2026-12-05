@@ -104,9 +104,10 @@ You need **Node.js 18 or newer** (nodejs.org). Nothing else to install.
    ```
    npm start
    ```
+   In Windows PowerShell, use `npm.cmd start` if script execution blocks `npm`.
 4. Open **http://localhost:3000**. Check **http://localhost:3000/api/health**: it should say `"status": "ok"`.
 
-To run the server tests: `npm test`.
+To run the server tests: `npm test` (Windows PowerShell: `npm.cmd test`).
 
 ## Put it online
 

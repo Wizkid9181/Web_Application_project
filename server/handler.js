@@ -35,6 +35,9 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     const status = e instanceof HttpError ? e.status : 500
     if (status === 500 && !(e instanceof HttpError)) console.error(e)
-    sendJson(res, status, { error: e instanceof HttpError ? e.message : "Something went wrong on the server." })
+    const body = e instanceof HttpError && e.responseBody
+      ? e.responseBody
+      : { error: e instanceof HttpError ? e.message : "Something went wrong on the server." }
+    sendJson(res, status, body)
   }
 }

@@ -79,8 +79,35 @@ test("config sends the public settings but never the service role key", async ()
 
 test("health reports the database as ok", async () => {
   const r = await get("/api/health")
+  assert.strictEqual(r.status, 200)
   assert.strictEqual(r.body.status, "ok")
   assert.strictEqual(r.body.database, "ok")
+})
+
+test("health uses a failing HTTP status when configuration or the database is unavailable", async () => {
+  const { env } = require("../lib/env")
+  const oldAnon = env.SUPABASE_ANON_KEY
+  const oldUrl = env.SUPABASE_URL
+  try {
+    env.SUPABASE_ANON_KEY = ""
+    const config = await get("/api/config")
+    assert.strictEqual(config.status, 503)
+    assert.match(config.body.error, /SUPABASE_ANON_KEY/)
+
+    const unconfigured = await get("/api/health")
+    assert.strictEqual(unconfigured.status, 503)
+    assert.deepStrictEqual(unconfigured.body, { status: "not configured", missing: ["SUPABASE_ANON_KEY"] })
+
+    env.SUPABASE_ANON_KEY = oldAnon
+    env.SUPABASE_URL = "http://127.0.0.1:1"
+    const unavailable = await get("/api/health")
+    assert.strictEqual(unavailable.status, 503)
+    assert.strictEqual(unavailable.body.status, "error")
+    assert.match(unavailable.body.database, /Could not reach Supabase/)
+  } finally {
+    env.SUPABASE_ANON_KEY = oldAnon
+    env.SUPABASE_URL = oldUrl
+  }
 })
 
 test("publishable and secret API keys are sent only in the apikey header", async () => {

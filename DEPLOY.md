@@ -6,6 +6,8 @@ Steps in order: **1 Supabase → 2 .env → 3 try it on your computer → 4 GitH
 
 ## 1. Supabase (database and login)
 
+> **Important:** `supabase/setup.sql` drops and recreates the KrishiSheba tables, deleting all app data. Run it only once on a new project (or after a verified backup when you intentionally want a full reset). Do not run it again to troubleshoot an existing project.
+
 1. Go to **supabase.com** and sign in (GitHub or Google).
 2. Click **New project**. Name: `krishisheba`. Set a database password and save it. Region: **Singapore**. Click **Create new project** and wait 1–2 minutes.
 3. **Create the tables and security rules:**
@@ -16,6 +18,8 @@ Steps in order: **1 Supabase → 2 .env → 3 try it on your computer → 4 GitH
    - Turn **Confirm email** off and click **Save**. Do this **before** anyone registers.
 
 ## 2. Fill in `.env`
+
+The service-role/secret key previously stored in this workspace was exposed. Revoke or rotate it in Supabase before continuing, then update the local `.env` and Vercel Environment Variables with the new value. Never send either key in chat or commit `.env`.
 
 1. In Supabase, open **Project Settings → API Keys** and use the newer **Publishable and secret API keys**:
 2. Open the `.env` file in the project folder (with Notepad or VS Code) and paste:
@@ -45,6 +49,7 @@ The secret key has full database access. Never share it, put it in the client, o
    ```
    npm start
    ```
+   If you are using Windows PowerShell and it blocks `npm`, run `npm.cmd start` instead.
    You should see `KrishiSheba is running at http://localhost:3000`.
 4. Open **http://localhost:3000/api/health** in your browser. It should show `"status": "ok"`. Then open **http://localhost:3000**.
 

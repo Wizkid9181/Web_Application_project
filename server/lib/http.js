@@ -1,8 +1,9 @@
 // Small helpers for reading requests and sending JSON, used by every route.
 class HttpError extends Error {
-  constructor(status, message) {
+  constructor(status, message, responseBody) {
     super(message)
     this.status = status
+    this.responseBody = responseBody
   }
 }
 

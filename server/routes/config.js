@@ -5,6 +5,6 @@ const { HttpError } = require("../lib/http")
 
 module.exports = async function config() {
   const need = missing("SUPABASE_URL", "SUPABASE_ANON_KEY")
-  if (need.length) throw new HttpError(500, "The server is not configured. Missing in .env: " + need.join(", "))
+  if (need.length) throw new HttpError(503, "The server is not configured. Missing in .env: " + need.join(", "))
   return { supabaseUrl: env.SUPABASE_URL, supabaseAnonKey: env.SUPABASE_ANON_KEY }
 }
