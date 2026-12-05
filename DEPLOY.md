@@ -88,21 +88,20 @@ Every time you change a file on GitHub, Vercel updates the website by itself. If
 
 ## 6. Demo accounts
 
-1. On your website, open **Register** and create these accounts, all with district **Bogura**. Use the same password for all of them; write it only in your submission form and report.
+1. These two accounts are already created in the Supabase project configured for this workspace. They are ready to sign in on any deployment connected to that same project. Their passwords were shared privately; never add passwords or other login secrets to GitHub.
 
    | Name | Mobile | Register as |
    |---|---|---|
-   | Farhana Rahman | 01700000001 | Farmer (becomes Admin in the next step) |
    | Nasrin Akter | 01711000002 | Agricultural officer, employee ID `40112` |
    | Rahim Uddin | 01711000001 | Farmer |
-   | Salma Begum | 01711000004 | Farmer |
-   | Abdul Karim | 01711000005 | Farmer |
 
-2. In Supabase **SQL Editor → New query**, paste everything from `supabase/demo-data.sql` and click **Run**. This makes Farhana an admin, approves Nasrin, and adds a farmer group, reports, alerts, scans (an active late-blight outbreak) and forum posts.
-3. Sign in as each account and try it:
+   For a different Supabase project, register these accounts on its website first, using district **Bogura** and the same roles and officer ID.
+
+2. To use the full sample dataset and admin demo, also register Farhana Rahman (`01700000001`) as a farmer, Salma Begum (`01711000004`) and Abdul Karim (`01711000005`) as farmers, all with district **Bogura**. Then, in Supabase **SQL Editor → New query**, paste everything from `supabase/demo-data.sql` and click **Run**. This makes Farhana an admin, approves Nasrin, and adds a farmer group, reports, alerts, scans (an active late-blight outbreak) and forum posts.
+3. Sign in as Rahim or Nasrin and try it:
    - **Rahim (farmer):** dashboard with an outbreak warning → Disease detection → "Use a sample diseased leaf" → "Ask an officer about this".
    - **Nasrin (officer):** Report queue → open Rahim's report → Start review → Send advice.
-   - **Farhana (admin):** Admin dashboard → Users (try "Reset password"), Officer approvals, Reports, Activity log.
+   - **Farhana (admin), if registered:** Admin dashboard → Users (try "Reset password"), Officer approvals, Reports, Activity log.
 
 ## Common problems
 
