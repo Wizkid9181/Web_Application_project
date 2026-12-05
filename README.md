@@ -139,3 +139,4 @@ Demo accounts are listed in `supabase/demo-data.sql`. Their password is whatever
 - If the weather service is down, the page shows sample weather and says so.
 - Mobile numbers are not verified by SMS.
 # Krishi
+# Krishi
