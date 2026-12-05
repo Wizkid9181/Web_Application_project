@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <section class="card pad-lg narrow">
+          <div class="page-head">
+            <h1>Sign in</h1>
+            <p>Use the mobile number and password you registered with.</p>
+          </div>
+          <div id="notice" class="warn" hidden></div>
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="mobile">Mobile number</label>
+              <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="username" placeholder="01XXXXXXXXX" maxlength="11" required>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <p class="err form-error" role="alert"></p>
+            <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+          </form>
+          <p class="note">New to KrishiSheba? <a href="register.html">Register here</a>.</p>
+          <p class="hint">Forgot your password? Ask a KrishiSheba administrator to set a new one for you.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

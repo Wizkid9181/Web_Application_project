@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <section class="card pad-lg medium center">
+          <div class="page-head">
+            <h1>Create your account</h1>
+            <p>KrishiSheba is free. Farmers can use it straight away. Officer accounts are checked by an administrator first.</p>
+          </div>
+          <form id="register-form" novalidate>
+            <fieldset>
+              <legend class="legend">I am a</legend>
+              <div class="radios">
+                <label><input type="radio" name="role" value="farmer" checked> Farmer</label>
+                <label><input type="radio" name="role" value="officer"> Agricultural officer</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="mobile">Mobile number</label>
+                <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="11" required>
+              </div>
+              <div class="field">
+                <label for="district">District</label>
+                <select id="district" name="district" required></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="upazila">Upazila <span class="hint">(optional)</span></label>
+              <input id="upazila" name="upazila" maxlength="50">
+            </div>
+            <div class="two" id="officer-fields" hidden>
+              <div class="field">
+                <label for="employee_id">Employee ID</label>
+                <input id="employee_id" name="employee_id" maxlength="30">
+              </div>
+              <div class="field">
+                <label for="office">Office</label>
+                <input id="office" name="office" maxlength="120" placeholder="e.g. Sherpur upazila agriculture office">
+              </div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" required>
+                <span class="hint">At least 8 characters, with a letter and a number.</span>
+              </div>
+              <div class="field">
+                <label for="confirm">Confirm password</label>
+                <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+              </div>
+            </div>
+            <p class="err form-error" role="alert"></p>
+            <button class="btn btn-primary btn-block" type="submit">Create account</button>
+          </form>
+          <p class="note">Already registered? <a href="login.html">Sign in</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/register.js"></script>
+</body>
+</html>

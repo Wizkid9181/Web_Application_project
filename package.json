@@ -1,0 +1,13 @@
+{
+  "name": "krishisheba",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node server/test/server.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

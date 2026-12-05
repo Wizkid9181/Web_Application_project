@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <section class="hero">
+          <div class="col">
+            <h1>Healthy crops start with the right advice</h1>
+            <p>Scan a leaf photo to find out what is wrong, get advice from an agricultural officer in your district, plan your fertiliser and get warnings before disease spreads.</p>
+            <div class="btn-row" id="hero-buttons">
+              <a class="btn btn-white" href="detect.html">Scan a leaf now</a>
+              <a class="btn btn-ghost" href="register.html">Register free</a>
+            </div>
+          </div>
+          <ol class="steps">
+            <li><span class="num">1</span>Take a photo of the sick leaf</li>
+            <li><span class="num">2</span>See the likely disease and what to do</li>
+            <li><span class="num">3</span>Ask an officer if you need more help</li>
+            <li><span class="num">4</span>Get warnings when disease is nearby</li>
+          </ol>
+        </section>
+
+        <section class="col">
+          <h2>What you can do with KrishiSheba</h2>
+          <div class="features">
+            <a class="feature" href="detect.html"><span class="thumb" data-icon="scan"></span><strong>AI disease detection</strong><small>Upload a leaf photo and get the likely disease, treatment and prevention.</small></a>
+            <a class="feature" href="reports.html"><span class="thumb" data-icon="file"></span><strong>Ask an expert</strong><small>Send your crop problem to an agricultural officer in your district.</small></a>
+            <a class="feature" href="fertiliser.html"><span class="thumb" data-icon="calc"></span><strong>Fertiliser calculator</strong><small>Find out how much urea, TSP and MoP your land needs, and when.</small></a>
+            <a class="feature" href="alerts.html"><span class="thumb" data-icon="bell"></span><strong>Weather and outbreak alerts</strong><small>See disease risk from the weather and outbreaks near you.</small></a>
+            <a class="feature" href="forum.html"><span class="thumb" data-icon="chat"></span><strong>Farmer forum</strong><small>Ask other farmers, share what worked, and read officer-verified answers.</small></a>
+            <a class="feature" href="library.html"><span class="thumb" data-icon="book"></span><strong>Crop library and calendar</strong><small>Learn about common diseases and pests, and when to do each task.</small></a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Who uses KrishiSheba</h2>
+          <div class="cols even">
+            <div class="col tight"><strong>Farmers</strong><span class="note">Scan leaves, send problems, plan fertiliser, join a farmer group and talk in the forum.</span></div>
+            <div class="col tight"><strong>Agricultural officers</strong><span class="note">Answer problems from their district, post alerts and verify forum answers.</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/index.js"></script>
+</body>
+</html>

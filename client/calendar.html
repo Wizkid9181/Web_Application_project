@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop calendar · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <div class="head-row">
+          <div class="page-head">
+            <h1>Crop calendar</h1>
+            <p>When to do each task through the year. This month is highlighted.</p>
+          </div>
+          <div class="field inline"><label for="crop">Crop</label><select id="crop"></select></div>
+        </div>
+        <section class="card" id="calendar"></section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/calendar.js"></script>
+</body>
+</html>

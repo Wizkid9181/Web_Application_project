@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <div class="page-head">
+          <h1>My account</h1>
+          <p id="who"></p>
+        </div>
+        <div class="cols even">
+          <section class="card">
+            <h2>Profile</h2>
+            <form id="profile-form" novalidate>
+              <div class="field"><label for="name">Full name</label><input id="name" name="name" maxlength="120" required></div>
+              <div class="field"><label>Mobile number</label><input id="mobile" disabled></div>
+              <div class="two">
+                <div class="field"><label for="district">District</label><select id="district" name="district"></select></div>
+                <div class="field"><label for="upazila">Upazila</label><input id="upazila" name="upazila" maxlength="50"></div>
+              </div>
+              <div class="field" id="office-field" hidden><label for="office">Office</label><input id="office" name="office" maxlength="120"></div>
+              <p class="err form-error" role="alert"></p>
+              <button class="btn btn-primary self-start" type="submit">Save profile</button>
+            </form>
+          </section>
+          <div class="col">
+            <section class="card">
+              <h2>Change password</h2>
+              <form id="password-form" novalidate>
+                <div class="field"><label for="current">Current password</label><input id="current" type="password" autocomplete="current-password"></div>
+                <div class="field"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password">
+                  <span class="hint">At least 8 characters, with a letter and a number.</span></div>
+                <p class="err form-error" role="alert"></p>
+                <button class="btn btn-primary self-start" type="submit">Change password</button>
+              </form>
+            </section>
+            <section class="card">
+              <h2>Signed-in devices</h2>
+              <p class="note">If you signed in on someone else's phone, sign out everywhere else. This device stays signed in.</p>
+              <button class="btn btn-quiet self-start" id="sign-out-others">Sign out on all other devices</button>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/account.js"></script>
+</body>
+</html>

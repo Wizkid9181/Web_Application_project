@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fertiliser calculator · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <div class="page-head">
+          <h1>Fertiliser calculator</h1>
+          <p>Enter your crop and land size to see how much fertiliser you need and when to apply each dose.</p>
+        </div>
+
+        <div class="cols">
+          <section class="card">
+            <h2>Your field</h2>
+            <form id="fert-form" novalidate>
+              <div class="field">
+                <label for="crop">Crop</label>
+                <select id="crop" name="crop"></select>
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label for="size">Land size</label>
+                  <input id="size" name="size" type="number" min="0.1" max="10000" step="0.1" value="33" inputmode="decimal" required>
+                </div>
+                <div class="field">
+                  <label for="unit">Unit</label>
+                  <select id="unit" name="unit">
+                    <option value="decimal" selected>Decimal</option>
+                    <option value="bigha">Bigha (33 decimal)</option>
+                    <option value="acre">Acre</option>
+                  </select>
+                </div>
+              </div>
+              <p class="err form-error" role="alert"></p>
+              <button class="btn btn-primary" type="submit">Calculate</button>
+            </form>
+          </section>
+          <section class="card">
+            <h2>Before you apply</h2>
+            <ul class="plain-list note">
+              <li>These are general sample rates. A soil test gives the best amounts for your land.</li>
+              <li>Apply urea in moist soil, not before heavy rain.</li>
+              <li>Do not mix urea with TSP and store it; apply them separately.</li>
+              <li>Ask your officer if your crop shows yellow or pale leaves.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="card" id="result" aria-live="polite"></section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/fertiliser.js"></script>
+</body>
+</html>

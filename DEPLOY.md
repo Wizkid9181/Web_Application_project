@@ -1,0 +1,114 @@
+# Putting KrishiSheba online: Supabase + Vercel
+
+Steps in order: **1 Supabase → 2 .env → 3 try it on your computer → 4 GitHub → 5 Vercel → 6 demo accounts.**
+
+---
+
+## 1. Supabase (database and login)
+
+1. Go to **supabase.com** and sign in (GitHub or Google).
+2. Click **New project**. Name: `krishisheba`. Set a database password and save it. Region: **Singapore**. Click **Create new project** and wait 1–2 minutes.
+3. **Create the tables and security rules:**
+   - Left menu: **SQL Editor** → **New query**.
+   - Open `supabase/setup.sql`, copy **everything**, paste it in, click **Run**. It should end with "Success. No rows returned".
+4. **Turn off email confirmation.** Farmers sign in with a mobile number, so there is no email to confirm.
+   - Left menu: **Authentication** → **Sign In / Providers** (on some dashboards: **Providers**) → **Email**.
+   - Turn **Confirm email** off and click **Save**. Do this **before** anyone registers.
+
+## 2. Fill in `.env`
+
+1. In Supabase, click **Connect** at the top of the project, or open **Project Settings → API** (on newer dashboards: **API Keys**).
+2. Open the `.env` file in the project folder (with Notepad or VS Code) and paste:
+
+   | Setting in `.env` | Where to find it in Supabase |
+   |---|---|
+   | `SUPABASE_URL` | **Project URL**, like `https://abcdefghijkl.supabase.co` |
+   | `SUPABASE_ANON_KEY` | the **anon public** key (newer dashboards: **publishable** key, `sb_publishable_…`) |
+   | `SUPABASE_SERVICE_ROLE_KEY` | the **service_role** key (newer dashboards: a **secret** key, `sb_secret_…`). Click "Reveal" to copy it. |
+
+   Example:
+   ```
+   SUPABASE_URL=https://abcdefghijkl.supabase.co
+   SUPABASE_ANON_KEY=eyJhbGciOi...
+   SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOi...
+   PORT=3000
+   ```
+3. Save the file.
+
+**The service role key is a master key to your database.** Never share it, never put it in the client, never upload `.env` to GitHub.
+
+## 3. Try it on your computer
+
+1. Install **Node.js** (version 18 or newer) from **nodejs.org** if you don't have it.
+2. Open a terminal in the `krishisheba` folder (in File Explorer: click the address bar, type `cmd`, press Enter).
+3. Run:
+   ```
+   npm start
+   ```
+   You should see `KrishiSheba is running at http://localhost:3000`.
+4. Open **http://localhost:3000/api/health** in your browser. It should show `"status": "ok"`. Then open **http://localhost:3000**.
+
+Press `Ctrl + C` in the terminal to stop it.
+
+## 4. GitHub
+
+1. On github.com click **New repository**, name it `krishisheba`, click **Create repository**.
+2. Click **uploading an existing file** and drag in the project's files and folders: `client`, `server`, `api`, `supabase`, `package.json`, `vercel.json`, `.env.example`, `.gitignore`, `README.md`, `DEPLOY.md`.
+3. **Do not drag in `.env`.** It holds your secret key.
+4. Click **Commit changes**.
+
+## 5. Vercel (runs the client and the server)
+
+1. Go to **vercel.com** and sign in with GitHub.
+2. Click **Add New → Project**, find `krishisheba`, click **Import**.
+3. Settings:
+   - **Framework Preset:** `Other`
+   - **Root Directory:** leave as `./`
+   - Leave the build settings empty. `vercel.json` already says the website is in `client/` and the server is in `api/`.
+4. Open **Environment Variables** and add the same three settings as in your `.env`:
+
+   | Name | Value |
+   |---|---|
+   | `SUPABASE_URL` | your Project URL |
+   | `SUPABASE_ANON_KEY` | your anon / publishable key |
+   | `SUPABASE_SERVICE_ROLE_KEY` | your service_role / secret key |
+
+5. Click **Deploy**. After a minute you get an address like `https://krishisheba.vercel.app`.
+6. Check `https://YOUR-SITE.vercel.app/api/health`. It should show `"status": "ok"` and `"database": "ok"`.
+
+Every time you change a file on GitHub, Vercel updates the website by itself. If you change an Environment Variable, click **Redeploy** in Vercel so it takes effect.
+
+## 6. Demo accounts
+
+1. On your website, open **Register** and create these accounts, all with district **Bogura**. Use the same password for all of them; write it only in your submission form and report.
+
+   | Name | Mobile | Register as |
+   |---|---|---|
+   | Farhana Rahman | 01700000001 | Farmer (becomes Admin in the next step) |
+   | Nasrin Akter | 01711000002 | Agricultural officer, employee ID `40112` |
+   | Rahim Uddin | 01711000001 | Farmer |
+   | Salma Begum | 01711000004 | Farmer |
+   | Abdul Karim | 01711000005 | Farmer |
+
+2. In Supabase **SQL Editor → New query**, paste everything from `supabase/demo-data.sql` and click **Run**. This makes Farhana an admin, approves Nasrin, and adds a farmer group, reports, alerts, scans (an active late-blight outbreak) and forum posts.
+3. Sign in as each account and try it:
+   - **Rahim (farmer):** dashboard with an outbreak warning → Disease detection → "Use a sample diseased leaf" → "Ask an officer about this".
+   - **Nasrin (officer):** Report queue → open Rahim's report → Start review → Send advice.
+   - **Farhana (admin):** Admin dashboard → Users (try "Reset password"), Officer approvals, Reports, Activity log.
+
+## Common problems
+
+| Problem | Fix |
+|---|---|
+| Pages say "Cannot reach the server" | On your computer: run `npm start` and open http://localhost:3000. Opening the HTML files directly, or with Live Server, does not start the server. |
+| Pages say "The server is not configured. Missing in .env: …" | Fill in the named setting in `.env` (on your computer) or in Vercel's Environment Variables, then restart `npm start` or redeploy. |
+| `/api/health` shows a database error | `SUPABASE_URL` or a key is wrong, or `setup.sql` was not run. |
+| "'npm' is not recognized" | Install Node.js from nodejs.org, then open a new terminal. |
+| Register says "Supabase is asking for email confirmation" | Turn off **Confirm email** (step 1.4). Then delete that user in **Authentication → Users** and register again. |
+| "The account could not be created" | `setup.sql` was not run, or a field is wrong (mobile must be 11 digits starting with 01). |
+| Sign-in says "This account has no profile" | The account was made before `setup.sql` was run. Delete it in **Authentication → Users**, then register again. |
+| Officer cannot sign in | They are waiting for approval. Approve them in the admin dashboard, or run `demo-data.sql` for Nasrin. |
+| Someone forgot their password | Admin dashboard → Users → **Reset password**, then tell them the new one in person or by phone. |
+| On Vercel the site shows "404" | Check that `vercel.json` is in the top folder of the repository and Root Directory is `./`. |
+| Supabase project is paused | Free projects pause after about a week without use. Open the Supabase dashboard and click **Restore**. |
+| Need to start over | Run `setup.sql` again. It deletes all KrishiSheba data and recreates the tables. Accounts under Authentication → Users must be deleted by hand. |

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <div class="head-row">
+          <div class="page-head">
+            <h1 id="greeting">Welcome</h1>
+            <p id="place"></p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="detect.html">Scan a leaf</a>
+            <a class="btn btn-outline" href="report-new.html">Ask an expert</a>
+          </div>
+        </div>
+
+        <div id="outbreak-warnings" class="list"></div>
+
+        <div class="tiles" id="tiles"></div>
+
+        <div class="cols">
+          <section class="col">
+            <div class="section-head"><h2>My recent reports</h2><a class="link" href="reports.html">See all</a></div>
+            <div id="recent-reports" class="list"></div>
+          </section>
+          <section class="col">
+            <div class="section-head"><h2>Alerts for my district</h2><a class="link" href="alerts.html">See all</a></div>
+            <div id="my-alerts" class="list"></div>
+          </section>
+        </div>
+
+        <section class="col">
+          <h2>Tools</h2>
+          <div class="features">
+            <a class="feature" href="fertiliser.html"><strong>Fertiliser calculator</strong><small>Amounts and timing for your land.</small></a>
+            <a class="feature" href="groups.html"><strong>My farmer groups</strong><small>Send and follow reports together.</small></a>
+            <a class="feature" href="forum.html"><strong>Farmer forum</strong><small>Ask and answer questions.</small></a>
+            <a class="feature" href="calendar.html"><strong>Crop calendar</strong><small>What to do this month.</small></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <div class="head-row">
+          <div class="page-head">
+            <h1 id="title">Ask an expert</h1>
+            <p id="subtitle"></p>
+          </div>
+          <a class="btn btn-primary" href="report-new.html" id="new-report" hidden>Report a crop problem</a>
+        </div>
+
+        <div class="filters">
+          <div class="field"><label for="status">Status</label><select id="status"><option value="">All</option></select></div>
+          <div class="field" id="scope-field" hidden><label for="scope">Show</label><select id="scope"></select></div>
+          <div class="field grow"><label for="search">Search</label><input id="search" type="search" placeholder="Crop or words in the description"></div>
+        </div>
+
+        <div id="list" class="list"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/reports.js"></script>
+</body>
+</html>

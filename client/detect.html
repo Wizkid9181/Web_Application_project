@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI disease detection · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <div class="page-head">
+          <h1>AI crop disease detection</h1>
+          <p>Choose the crop, add a clear photo of one affected leaf, and see the likely disease with what to do next.</p>
+        </div>
+
+        <div class="cols even">
+          <section class="card">
+            <form id="detect-form" novalidate>
+              <div class="field">
+                <label for="crop">Crop</label>
+                <select id="crop" name="crop"></select>
+              </div>
+              <div class="field">
+                <label for="photo">Leaf photo</label>
+                <input id="photo" name="photo" type="file" accept="image/*" capture="environment">
+                <span class="hint">Take the photo in daylight, with the leaf filling most of the picture.</span>
+              </div>
+              <button class="link self-start" type="button" id="use-sample">No photo? Use a sample diseased leaf</button>
+              <img id="preview" class="preview" alt="The leaf photo you chose" hidden>
+              <p class="err form-error" role="alert"></p>
+              <button class="btn btn-primary" type="submit">Check this leaf</button>
+            </form>
+          </section>
+
+          <section class="card" id="result" aria-live="polite">
+            <div class="state empty result-empty">Your result will appear here.</div>
+          </section>
+        </div>
+
+        <p class="hint">This version simulates the AI model from the photo's colours, so treat the result as a guide. An agricultural officer can confirm it: use "Ask an officer about this".</p>
+
+        <section class="col" id="history-section" hidden>
+          <h2>My recent scans</h2>
+          <div class="scroll-x"><table class="compact"><thead><tr><th>Date</th><th>Crop</th><th>Result</th><th>Confidence</th></tr></thead><tbody id="history"></tbody></table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/detect.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmer groups · KrishiSheba</title>
+  <meta name="description" content="KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <div id="page-loading" class="state" role="status"><span class="spinner" aria-hidden="true"></span>Loading…</div>
+      <div id="page" class="page" hidden>
+        <div class="page-head">
+          <h1>Farmer groups</h1>
+          <p>Farmers who grow together can share reports. The group owner decides who may send and edit reports for the group.</p>
+        </div>
+        <div class="cols">
+          <section class="col">
+            <h2>My groups</h2>
+            <div id="groups" class="list"></div>
+          </section>
+          <section class="card">
+            <h2>Start a new group</h2>
+            <form id="group-form" novalidate>
+              <div class="field"><label for="name">Group name</label><input id="name" name="name" maxlength="80" placeholder="e.g. Sherpur Farmers Group" required></div>
+              <p class="err form-error" role="alert"></p>
+              <button class="btn btn-primary self-start" type="submit">Create group</button>
+            </form>
+            <p class="hint">You become the owner. Add members by their registered mobile number.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>KrishiSheba: An AI-Based Crop Disease Detection and Smart Farming Assistance System</span>
+      <span>A free advisory service. Nothing is bought or sold.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/groups.js"></script>
+</body>
+</html>
