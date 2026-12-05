@@ -88,12 +88,13 @@ Every time you change a file on GitHub, Vercel updates the website by itself. If
 
 ## 6. Demo accounts
 
-1. These two accounts are already created in the Supabase project configured for this workspace. They are ready to sign in on any deployment connected to that same project. Their passwords were shared privately; never add passwords or other login secrets to GitHub.
+1. These three accounts are already created in the Supabase project configured for this workspace. They are ready to sign in on any deployment connected to that same project. Their passwords were shared privately; never add passwords or other login secrets to GitHub.
 
    | Name | Mobile | Register as |
    |---|---|---|
    | Nasrin Akter | 01711000002 | Agricultural officer, employee ID `40112` |
    | Rahim Uddin | 01711000001 | Farmer |
+   | MD Ahad | 01677298778 | Farmer |
 
    For a different Supabase project, register these accounts on its website first, using district **Bogura** and the same roles and officer ID.
 
