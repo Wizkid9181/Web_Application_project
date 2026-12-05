@@ -108,6 +108,7 @@ Every time you change a file on GitHub, Vercel updates the website by itself. If
 
 | Problem | Fix |
 |---|---|
+| Register says `Email address "01XXXXXXXXX@krishisheba.app" is invalid` | Deploy the latest GitHub commit so the generated email alias uses the validated format. Existing accounts using the old alias can still sign in. |
 | Pages say "Cannot reach the server" | On your computer: run `npm start` and open http://localhost:3000. Opening the HTML files directly, or with Live Server, does not start the server. |
 | Pages say "The server is not configured. Missing in .env: …" | Fill in the named setting in `.env` (on your computer) or in Vercel's Environment Variables, then restart `npm start` or redeploy. |
 | Register says "Invalid API key" | In Vercel, make sure `SUPABASE_URL` and `SUPABASE_ANON_KEY` come from the same Supabase project. Use its `sb_publishable_…` key, check the Production/Preview environment, then redeploy. |

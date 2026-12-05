@@ -35,8 +35,11 @@ startPage("user", profile => {
       if (next.length < 8 || !/[A-Za-z]/.test(next) || !/\d/.test(next)) throw new Error("The new password needs at least 8 characters, with a letter and a number.")
       if (next === current) throw new Error("The new password must be different.")
       // Check the current password first, so someone using an unlocked phone cannot change it
-      const check = await db.auth.signInWithPassword({ email: mobileToEmail(profile.mobile), password: current })
-      if (check.error) throw new Error("Your current password is wrong.")
+      const check = await signInWithMobile(profile.mobile, current)
+      if (check.error) {
+        if (/invalid login credentials/i.test(check.error.message)) throw new Error("Your current password is wrong.")
+        throw new Error(friendlyError(check.error))
+      }
       await must(db.auth.updateUser({ password: next }))
       await db.auth.signOut({ scope: "others" })
       await db.rpc("log_event", { p_event: "password_change" })

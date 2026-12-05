@@ -4,6 +4,9 @@
 const test = require("node:test")
 const assert = require("node:assert")
 const http = require("http")
+const fs = require("fs")
+const path = require("path")
+const vm = require("vm")
 
 const ADMIN = "11111111-1111-4111-8111-111111111111"
 const FARMER = "22222222-2222-4222-8222-222222222222"
@@ -195,4 +198,23 @@ test("requests from other websites and unknown routes are refused", async () => 
   assert.strictEqual(r.status, 403)
   assert.strictEqual((await get("/api/nothing")).status, 404)
   assert.strictEqual((await get("/api/admin/delete-user")).status, 405)
+})
+
+test("mobile sign-in uses a valid email alias and supports existing aliases", async () => {
+  const sandbox = { document: {} }
+  vm.createContext(sandbox)
+  const app = fs.readFileSync(path.join(__dirname, "..", "..", "client", "js", "app.js"), "utf8")
+  vm.runInContext(app, sandbox)
+  assert.strictEqual(vm.runInContext('mobileToEmail("01677298778")', sandbox), "user01677298778@krishisheba.app")
+
+  const attempts = []
+  sandbox.mockSignIn = async ({ email }) => {
+    attempts.push(email)
+    if (email.startsWith("user")) return { data: null, error: { message: "Invalid login credentials" } }
+    return { data: { user: { id: "existing-account" } }, error: null }
+  }
+  vm.runInContext("db = { auth: { signInWithPassword: mockSignIn } }", sandbox)
+  const result = await vm.runInContext('signInWithMobile("01677298778", "password123")', sandbox)
+  assert.strictEqual(result.data.user.id, "existing-account")
+  assert.deepStrictEqual(attempts, ["user01677298778@krishisheba.app", "01677298778@krishisheba.app"])
 })

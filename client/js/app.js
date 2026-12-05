@@ -40,7 +40,14 @@ async function api(path, body) {
 
 // Farmers sign in with their mobile number. Supabase Auth needs an email address, so the
 // mobile number is turned into one that is never used for sending email.
-const mobileToEmail = mobile => mobile.trim() + "@krishisheba.app"
+const mobileToEmail = mobile => "user" + mobile.trim() + "@krishisheba.app"
+const legacyMobileToEmail = mobile => mobile.trim() + "@krishisheba.app"
+
+async function signInWithMobile(mobile, password) {
+  const result = await db.auth.signInWithPassword({ email: mobileToEmail(mobile), password })
+  if (!result.error || !/invalid login credentials/i.test(result.error.message)) return result
+  return db.auth.signInWithPassword({ email: legacyMobileToEmail(mobile), password })
+}
 
 const ROLE_NAME = { farmer: "Farmer", officer: "Agricultural officer", admin: "Administrator" }
 const MENUS = {

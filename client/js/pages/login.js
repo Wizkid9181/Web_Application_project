@@ -15,7 +15,7 @@ startPage("guest", () => {
       const password = form.password.value
       if (!/^01[3-9]\d{8}$/.test(mobile)) throw new Error("Enter an 11-digit mobile number starting with 01.")
       if (!password) throw new Error("Enter your password.")
-      await must(db.auth.signInWithPassword({ email: mobileToEmail(mobile), password }))
+      await must(signInWithMobile(mobile, password))
 
       const profile = await loadProfile()
       if (!profile) {

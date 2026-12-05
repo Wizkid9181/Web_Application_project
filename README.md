@@ -117,7 +117,7 @@ Demo accounts are listed in `supabase/demo-data.sql`. Their password is whatever
 
 ## Security summary
 
-- **Login:** Supabase Auth. Passwords are hashed by Supabase and never stored by KrishiSheba. Sessions use short-lived signed tokens (JWT) that Supabase refreshes automatically.
+- **Login:** Supabase Auth. Mobile numbers use a generated email alias with a letter prefix; older aliases are still checked at sign-in. Passwords are hashed by Supabase and never stored by KrishiSheba. Sessions use short-lived signed tokens (JWT) that Supabase refreshes automatically.
 - **Row Level Security** on every table: farmers see only their own and their groups' reports, officers only their district's, admins everything. Guests can read only public data (alerts, forum).
 - **Column rules:** users can only write safe columns. Nobody can change their own role, ban status, a report's status or an officer's diagnosis directly.
 - **Checked actions:** officer answers, group membership, forum verification and admin actions are database functions that check the caller's role first.
