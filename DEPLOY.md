@@ -88,15 +88,25 @@ Every time you change a file on GitHub, Vercel updates the website by itself. If
 
 ## 6. Demo accounts
 
-1. These three accounts are already created in the Supabase project configured for this workspace. They are ready to sign in on any deployment connected to that same project. Their passwords were shared privately; never add passwords or other login secrets to GitHub.
+1. These thirteen accounts are already created in the Supabase project configured for this workspace. They are ready to sign in on any deployment connected to that same project. Their passwords were shared privately; never add passwords or other login secrets to GitHub.
 
    | Name | Mobile | Register as |
    |---|---|---|
    | Nasrin Akter | 01711000002 | Agricultural officer, employee ID `40112` |
    | Rahim Uddin | 01711000001 | Farmer |
    | MD Ahad | 01677298778 | Farmer |
+   | Mizanur Rahman | 01711000006 | Farmer |
+   | Abdul Mannan | 01711000007 | Farmer |
+   | Shafiqul Islam | 01711000008 | Farmer |
+   | Rezaul Karim | 01711000009 | Farmer |
+   | Jannatul Ferdous | 01711000010 | Farmer |
+   | Farzana Akter | 01711000011 | Agricultural officer, employee ID `JH-2026-001` |
+   | Mahmudul Hasan | 01711000012 | Agricultural officer, employee ID `JH-2026-002` |
+   | Nasima Khatun | 01711000013 | Agricultural officer, employee ID `JH-2026-003` |
+   | Kamrul Hossain | 01711000014 | Agricultural officer, employee ID `JH-2026-004` |
+   | Nusrat Jahan | 01711000015 | Agricultural officer, employee ID `JH-2026-005` |
 
-   For a different Supabase project, register these accounts on its website first, using district **Bogura** and the same roles and officer ID.
+   For a different Supabase project, register these accounts on its website first, using district **Joypurhat** for the ten Joypurhat accounts and **Bogura** for the other three, with the same roles and officer IDs.
 
 2. To use the full sample dataset and admin demo, also register Farhana Rahman (`01700000001`) as a farmer, Salma Begum (`01711000004`) and Abdul Karim (`01711000005`) as farmers, all with district **Bogura**. Then, in Supabase **SQL Editor → New query**, paste everything from `supabase/demo-data.sql` and click **Run**. This makes Farhana an admin, approves Nasrin, and adds a farmer group, reports, alerts, scans (an active late-blight outbreak) and forum posts.
 3. Sign in as Rahim or Nasrin and try it:
