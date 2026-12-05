@@ -1,5 +1,5 @@
-// GET /api/config - the public Supabase settings the website needs. The anon key is meant to be
-// public (the database security rules protect the data). The service role key is NEVER sent.
+// GET /api/config - the public Supabase settings the website needs. The publishable/anon key is
+// meant to be public (RLS protects the data). The secret/service-role key is NEVER sent.
 const { env, missing } = require("../lib/env")
 const { HttpError } = require("../lib/http")
 

@@ -1,4 +1,4 @@
-// Admin actions that need the secret service role key, so they can only run on the server:
+// Admin actions that need the secret/service-role key, so they can only run on the server:
 //   POST /api/admin/reset-password  { userId, password }  - farmers have no email, so an admin
 //                                                           sets a new password for them
 //   POST /api/admin/delete-user     { userId }            - removes the login and all their data

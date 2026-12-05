@@ -29,19 +29,19 @@ test.before(async () => {
   supa = await listen(async (req, res) => {
     const url = new URL(req.url, "http://x")
     const body = await read(req)
-    calls.push({ method: req.method, path: url.pathname, body, apikey: req.headers.apikey })
+    calls.push({ method: req.method, path: url.pathname, body, apikey: req.headers.apikey, authorization: req.headers.authorization })
     const json = (status, data) => { res.statusCode = status; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(data)) }
     if (url.pathname === "/auth/v1/user") {
       const uid = TOKENS[(req.headers.authorization || "").replace("Bearer ", "")]
       return uid ? json(200, { id: uid }) : json(401, { msg: "invalid JWT" })
     }
     if (url.pathname === "/rest/v1/profiles") {
-      if (req.headers.apikey !== "test-service") return json(401, { message: "need service key" })
+      if (!["test-service", "sb_secret_test"].includes(req.headers.apikey)) return json(401, { message: "need service key" })
       const id = url.searchParams.get("id").replace("eq.", "")
       return json(200, PROFILES[id] ? [PROFILES[id]] : [])
     }
     if (url.pathname === "/rest/v1/profile_names") return json(200, [])
-    if (url.pathname.startsWith("/auth/v1/admin/users/")) return req.headers.apikey === "test-service" ? json(200, {}) : json(401, {})
+    if (url.pathname.startsWith("/auth/v1/admin/users/")) return ["test-service", "sb_secret_test"].includes(req.headers.apikey) ? json(200, {}) : json(401, {})
     if (url.pathname === "/rest/v1/activity") { res.statusCode = 201; return res.end() }
     json(404, { message: "not found" })
   })
@@ -81,6 +81,34 @@ test("health reports the database as ok", async () => {
   const r = await get("/api/health")
   assert.strictEqual(r.body.status, "ok")
   assert.strictEqual(r.body.database, "ok")
+})
+
+test("publishable and secret API keys are sent only in the apikey header", async () => {
+  const { env } = require("../lib/env")
+  const oldAnon = env.SUPABASE_ANON_KEY
+  const oldService = env.SUPABASE_SERVICE_ROLE_KEY
+  env.SUPABASE_ANON_KEY = "sb_publishable_test"
+  env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_test"
+  calls.length = 0
+  try {
+    assert.strictEqual((await get("/api/health")).body.status, "ok")
+    assert.strictEqual((await post("/api/admin/delete-user", { userId: FARMER }, "admin-token")).status, 200)
+
+    const publicRequest = calls.find(c => c.path === "/rest/v1/profile_names")
+    assert.strictEqual(publicRequest.apikey, "sb_publishable_test")
+    assert.strictEqual(publicRequest.authorization, undefined)
+
+    const userRequest = calls.find(c => c.path === "/auth/v1/user")
+    assert.strictEqual(userRequest.apikey, "sb_publishable_test")
+    assert.strictEqual(userRequest.authorization, "Bearer admin-token")
+
+    const secretRequests = calls.filter(c => c.apikey === "sb_secret_test")
+    assert.ok(secretRequests.length > 0)
+    assert.ok(secretRequests.every(c => c.authorization === undefined))
+  } finally {
+    env.SUPABASE_ANON_KEY = oldAnon
+    env.SUPABASE_SERVICE_ROLE_KEY = oldService
+  }
 })
 
 test("weather returns a 5-day forecast for a district", async () => {

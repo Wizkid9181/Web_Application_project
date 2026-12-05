@@ -17,25 +17,25 @@ Steps in order: **1 Supabase → 2 .env → 3 try it on your computer → 4 GitH
 
 ## 2. Fill in `.env`
 
-1. In Supabase, click **Connect** at the top of the project, or open **Project Settings → API** (on newer dashboards: **API Keys**).
+1. In Supabase, open **Project Settings → API Keys** and use the newer **Publishable and secret API keys**:
 2. Open the `.env` file in the project folder (with Notepad or VS Code) and paste:
 
    | Setting in `.env` | Where to find it in Supabase |
    |---|---|
    | `SUPABASE_URL` | **Project URL**, like `https://abcdefghijkl.supabase.co` |
-   | `SUPABASE_ANON_KEY` | the **anon public** key (newer dashboards: **publishable** key, `sb_publishable_…`) |
-   | `SUPABASE_SERVICE_ROLE_KEY` | the **service_role** key (newer dashboards: a **secret** key, `sb_secret_…`). Click "Reveal" to copy it. |
+   | `SUPABASE_ANON_KEY` | **Publishable** key, starts with `sb_publishable_` |
+   | `SUPABASE_SERVICE_ROLE_KEY` | **Secret** key, starts with `sb_secret_`; server-only |
 
    Example:
    ```
    SUPABASE_URL=https://abcdefghijkl.supabase.co
-   SUPABASE_ANON_KEY=eyJhbGciOi...
-   SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOi...
+   SUPABASE_ANON_KEY=sb_publishable_...
+   SUPABASE_SERVICE_ROLE_KEY=sb_secret_...
    PORT=3000
    ```
 3. Save the file.
 
-**The service role key is a master key to your database.** Never share it, never put it in the client, never upload `.env` to GitHub.
+The secret key has full database access. Never share it, put it in the client, or upload `.env` to GitHub. Legacy `anon` and `service_role` keys work only until disabled; prefer the new key types.
 
 ## 3. Try it on your computer
 
@@ -71,10 +71,11 @@ Press `Ctrl + C` in the terminal to stop it.
    | Name | Value |
    |---|---|
    | `SUPABASE_URL` | your Project URL |
-   | `SUPABASE_ANON_KEY` | your anon / publishable key |
-   | `SUPABASE_SERVICE_ROLE_KEY` | your service_role / secret key |
+   | `SUPABASE_ANON_KEY` | your `sb_publishable_…` key |
+   | `SUPABASE_SERVICE_ROLE_KEY` | your `sb_secret_…` key (server-only) |
 
    The frontend calls the API through the public `/api/...` paths, so no service binding is needed. Supabase and Open-Meteo are external services, not Vercel services.
+   If you have shared a legacy `service_role` key, treat it as compromised: create new publishable and secret keys in Supabase, update these Vercel values, and redeploy. After confirming the app works, deactivate the legacy keys and follow Supabase's [leaked-key rotation guide](https://supabase.com/docs/guides/security/rotate-leaked-api-keys) to revoke the legacy JWT secret.
 5. Click **Deploy**. After a minute you get an address like `https://krishisheba.vercel.app`.
 6. Check `https://YOUR-SITE.vercel.app/api/health`. It should show `"status": "ok"` and `"database": "ok"`.
 
@@ -104,6 +105,7 @@ Every time you change a file on GitHub, Vercel updates the website by itself. If
 |---|---|
 | Pages say "Cannot reach the server" | On your computer: run `npm start` and open http://localhost:3000. Opening the HTML files directly, or with Live Server, does not start the server. |
 | Pages say "The server is not configured. Missing in .env: …" | Fill in the named setting in `.env` (on your computer) or in Vercel's Environment Variables, then restart `npm start` or redeploy. |
+| Register says "Invalid API key" | In Vercel, make sure `SUPABASE_URL` and `SUPABASE_ANON_KEY` come from the same Supabase project. Use its `sb_publishable_…` key, check the Production/Preview environment, then redeploy. |
 | `/api/health` shows a database error | `SUPABASE_URL` or a key is wrong, or `setup.sql` was not run. |
 | "'npm' is not recognized" | Install Node.js from nodejs.org, then open a new terminal. |
 | Register says "Supabase is asking for email confirmation" | Turn off **Confirm email** (step 1.4). Then delete that user in **Authentication → Users** and register again. |

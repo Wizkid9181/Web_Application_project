@@ -30,13 +30,13 @@ api service ───────── database, admin actions ─────�
 - The **server** does the jobs that need a secret or another service:
   | Route | What it does |
   |---|---|
-  | `GET /api/config` | Gives the website the Supabase URL and public anon key from `.env` |
+  | `GET /api/config` | Gives the website the Supabase URL and public publishable/anon key from `.env` |
   | `GET /api/health` | Shows whether the server is running and can reach the database |
   | `GET /api/weather?district=Bogura` | Live 5-day forecast from Open-Meteo, cached for 30 minutes |
   | `POST /api/admin/reset-password` | Admin sets a new password for a farmer or officer (they have no email to reset by) |
   | `POST /api/admin/delete-user` | Admin deletes an account and all its data |
 
-  The two admin routes use the secret **service role key**, which exists only in `.env` on the server, never in the website.
+  The two admin routes use the server-only **secret key** (legacy `service_role`), which exists only in `.env` on the server, never in the website.
 
 ## Main features
 
@@ -120,7 +120,7 @@ Demo accounts are listed in `supabase/demo-data.sql`. Their password is whatever
 - **Row Level Security** on every table: farmers see only their own and their groups' reports, officers only their district's, admins everything. Guests can read only public data (alerts, forum).
 - **Column rules:** users can only write safe columns. Nobody can change their own role, ban status, a report's status or an officer's diagnosis directly.
 - **Checked actions:** officer answers, group membership, forum verification and admin actions are database functions that check the caller's role first.
-- **Secrets:** the service role key lives only in `.env` / Vercel settings and is used only by the server. `/api/config` sends only the public anon key. `.env` is in `.gitignore`.
+- **Secrets:** the secret/service-role key lives only in `.env` / Vercel settings and is used only by the server. `/api/config` sends only the public publishable/anon key. `.env` is in `.gitignore`.
 - **Server checks:** admin routes verify the caller's sign-in token with Supabase and that the caller is an active admin; they refuse to act on admins or on yourself, and refuse requests from other websites.
 - **Admin safety:** an admin cannot change their own role, block themselves or block another admin. A blocked user loses access on their next request and sees the reason when signing in.
 - **Activity log:** sign-up, sign-in, sign-out, password change and reset, role change, block/unblock, account deletion, officer approval, report steps and group changes.

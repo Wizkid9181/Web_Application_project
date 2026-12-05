@@ -6,7 +6,7 @@ let db = null // the Supabase client, created by connectSupabase()
 
 /**
  * Ask our server for the Supabase settings (they live in .env on the server), then connect.
- * The server only ever sends the public anon key, never the secret service role key.
+ * The server only ever sends the public publishable/anon key, never the secret/service-role key.
  */
 async function connectSupabase() {
   if (db) return db

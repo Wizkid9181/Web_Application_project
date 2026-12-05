@@ -1,6 +1,6 @@
 // Talks to Supabase's REST and Auth APIs with fetch (built into Node 18+), so the server needs
-// no packages. The service role key gives full access: it is used only here on the server and
-// must never be sent to the browser.
+// no packages. The secret/service-role key gives full access: it is used only here on the server
+// and must never be sent to the browser.
 const { env, missing } = require("./env")
 const { HttpError } = require("./http")
 
@@ -8,13 +8,15 @@ async function supabase(path, { method = "GET", body, token, service = false, he
   const need = service ? missing("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY") : missing("SUPABASE_URL", "SUPABASE_ANON_KEY")
   if (need.length) throw new HttpError(500, "The server is not configured. Missing in .env: " + need.join(", "))
   const key = service ? env.SUPABASE_SERVICE_ROLE_KEY : env.SUPABASE_ANON_KEY
+  const isNewApiKey = key.startsWith("sb_publishable_") || key.startsWith("sb_secret_")
+  const authorization = token || (isNewApiKey ? "" : key)
   let res
   try {
     res = await fetch(env.SUPABASE_URL + path, {
       method,
       headers: {
         apikey: key,
-        Authorization: "Bearer " + (token || key),
+        ...(authorization ? { Authorization: "Bearer " + authorization } : {}),
         "Content-Type": "application/json",
         ...headers,
       },
