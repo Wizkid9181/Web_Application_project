@@ -138,3 +138,4 @@ Demo accounts are listed in `supabase/demo-data.sql`. Their password is whatever
 - **The fertiliser rates are example figures.** Check them against the BARC Fertilizer Recommendation Guide before real use.
 - If the weather service is down, the page shows sample weather and says so.
 - Mobile numbers are not verified by SMS.
+# Krishi
